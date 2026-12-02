@@ -2,19 +2,22 @@
 
 A responsive, single-page code-sharing interface built to match the
 [devChallenges Coding Sharing design](https://devchallenges.io/challenge/code-shraing-app-note-code).
-The page features a syntax-colored code preview, responsive editor layout, theme
-selection, and a share action.
+The page features an editable, syntax-colored code editor, responsive layout,
+theme selection, and shareable code links.
 
 ![Code Sharing App preview](./thumbnail.jpg)
 
 ## Features
 
 - Responsive layout for desktop and mobile screens.
-- Code preview with line numbers, syntax colors, and a minimap-style decoration.
+- Editable code area with line numbers, syntax colors, and Tab indentation.
 - Light and dark editor themes.
-- Share action that uses the browser's native share sheet when available, with a
-  clipboard fallback.
+- Share links that reopen with the current code and language selected.
+- Native browser sharing when available, with a clipboard fallback.
 - Accessible names for the editor controls and status feedback after sharing.
+
+Code is not executed or stored on a server. Shared links include the code in the
+URL fragment.
 
 ## Getting started
 

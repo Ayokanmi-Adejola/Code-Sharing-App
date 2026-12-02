@@ -84,26 +84,69 @@
 
       .code-window {
         height: 100%;
-        overflow: auto;
+        overflow: hidden;
         padding: 20px 20px 70px 16px;
-        scrollbar-width: none;
       }
 
-      .code-window::-webkit-scrollbar {
-        display: none;
-      }
-
-      .code {
+      .code-editor {
+        position: relative;
+        width: max-content;
         min-width: 720px;
-        color: #111729;
+        height: 100%;
+        min-height: 100%;
+      }
+
+      .code-highlight,
+      .code-input {
+        position: absolute;
+        top: 0;
+        left: 0;
+        margin: 0;
         font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
         font-size: 13px;
         line-height: 18px;
-        white-space: normal;
+      }
+
+      .code-highlight {
+        z-index: 0;
+        width: max-content;
+        min-width: 100%;
+        color: #111729;
+        white-space: pre;
+        tab-size: 2;
+      }
+
+      .code-input {
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        min-width: 100%;
+        padding: 0 0 0 47px;
+        overflow: auto;
+        resize: none;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: transparent;
+        caret-color: #111729;
+        -webkit-text-fill-color: transparent;
+        white-space: pre;
+        tab-size: 2;
+        scrollbar-width: none;
+      }
+
+      .code-input::-webkit-scrollbar {
+        display: none;
+      }
+
+      .code-input::selection {
+        background: rgba(64, 106, 255, 0.25);
       }
 
       .code-line {
         display: flex;
+        width: max-content;
+        min-width: 100%;
         min-height: 18px;
       }
 
@@ -126,28 +169,12 @@
         white-space: pre;
       }
 
-      .indent-1 {
-        padding-left: 18px;
-      }
-
-      .indent-2 {
-        padding-left: 36px;
-      }
-
       .tag {
         color: #9a332c;
       }
 
-      .attribute {
-        color: #bc302b;
-      }
-
       .string {
         color: #1855ed;
-      }
-
-      .selector {
-        color: #1d2735;
       }
 
       .property {
@@ -160,6 +187,10 @@
 
       .comment {
         color: #668056;
+      }
+
+      .keyword {
+        color: #bc302b;
       }
 
       .minimap {
@@ -282,9 +313,16 @@
         background: #111729;
       }
 
-      .editor.dark .code,
-      .editor.dark .selector {
+      .editor.dark .code-highlight {
         color: #f8fafc;
+      }
+
+      .editor.dark .code-input {
+        caret-color: #f8fafc;
+      }
+
+      .editor.dark .fold {
+        color: #aab4c4;
       }
 
       @media (max-width: 600px) {
@@ -331,10 +369,14 @@
           padding: 14px 14px 65px 12px;
         }
 
-        .code {
-          min-width: 720px;
+        .code-highlight,
+        .code-input {
           font-size: 14px;
           line-height: 20px;
+        }
+
+        .code-input {
+          padding-left: 42px;
         }
 
         .code-line {
@@ -395,37 +437,29 @@
         </h1>
       </header>
 
-      <section class="editor" aria-label="Code editor preview">
+      <section class="editor" aria-label="Code editor">
         <div class="code-window">
-          <div class="code" role="code" aria-label="Example HTML source">
-            <div class="code-line"><span class="line-number">1</span><span class="fold">⌄</span><span class="source"><span class="tag">&lt;html&gt;</span></span></div>
-            <div class="code-line"><span class="line-number">2</span><span class="fold">⌄</span><span class="source indent-1"><span class="tag">&lt;head&gt;</span></span></div>
-            <div class="code-line"><span class="line-number">3</span><span class="fold"></span><span class="source indent-2"><span class="tag">&lt;title&gt;</span>HTML Sample<span class="tag">&lt;/title&gt;</span></span></div>
-            <div class="code-line"><span class="line-number">4</span><span class="fold"></span><span class="source indent-2"><span class="tag">&lt;meta</span> <span class="attribute">http-equiv</span>=<span class="string">"X-UA-Compatible"</span> <span class="attribute">content</span>=<span class="string">"IE=edge"</span><span class="tag">&gt;</span></span></div>
-            <div class="code-line"><span class="line-number">5</span><span class="fold">⌄</span><span class="source indent-2"><span class="tag">&lt;style</span> <span class="attribute">type</span>=<span class="string">"text/css"</span><span class="tag">&gt;</span></span></div>
-            <div class="code-line"><span class="line-number">6</span><span class="fold"></span><span class="source indent-2"><span class="selector">h1</span> {</span></div>
-            <div class="code-line"><span class="line-number">7</span><span class="fold"></span><span class="source indent-2"><span class="property">color</span>: <span class="value">#CCA3A3</span>;</span></div>
-            <div class="code-line"><span class="line-number">8</span><span class="fold"></span><span class="source indent-2">}</span></div>
-            <div class="code-line"><span class="line-number">9</span><span class="fold"></span><span class="source indent-2"><span class="tag">&lt;/style&gt;</span></span></div>
-            <div class="code-line"><span class="line-number">10</span><span class="fold">⌄</span><span class="source indent-2"><span class="tag">&lt;script</span> <span class="attribute">type</span>=<span class="string">"text/javascript"</span><span class="tag">&gt;</span></span></div>
-            <div class="code-line"><span class="line-number">11</span><span class="fold"></span><span class="source indent-2">alert(<span class="tag">"I am a sample..., visit devChallenges.io for more projects"</span>);</span></div>
-            <div class="code-line"><span class="line-number">12</span><span class="fold"></span><span class="source indent-2"><span class="tag">&lt;/script&gt;</span></span></div>
-            <div class="code-line"><span class="line-number">13</span><span class="fold"></span><span class="source indent-1"><span class="tag">&lt;/head&gt;</span></span></div>
-            <div class="code-line"><span class="line-number">14</span><span class="fold">⌄</span><span class="source indent-1"><span class="tag">&lt;body&gt;</span></span></div>
-            <div class="code-line"><span class="line-number">15</span><span class="fold"></span><span class="source indent-2"><span class="tag">&lt;h1&gt;</span>Heading No.1<span class="tag">&lt;/h1&gt;</span></span></div>
-            <div class="code-line"><span class="line-number">16</span><span class="fold"></span><span class="source indent-2"><span class="tag">&lt;input</span> <span class="attribute">disabled</span> <span class="attribute">type</span>=<span class="string">"button"</span> <span class="attribute">value</span>=<span class="string">"Click me"</span> /&gt;</span></div>
-            <div class="code-line"><span class="line-number">17</span><span class="fold"></span><span class="source indent-1"><span class="tag">&lt;/body&gt;</span></span></div>
-            <div class="code-line"><span class="line-number">18</span><span class="fold"></span><span class="source"><span class="tag">&lt;/html&gt;</span></span></div>
+          <div class="code-editor">
+            <pre class="code-highlight" aria-hidden="true"></pre>
+            <textarea
+              class="code-input"
+              aria-label="Write your code"
+              autocapitalize="off"
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+              wrap="off"
+            ></textarea>
           </div>
         </div>
         <div class="minimap" aria-hidden="true"></div>
         <div class="actions">
           <div class="settings" aria-label="Editor settings">
             <label class="setting-wrap">
-              <select class="setting" aria-label="Code language">
-                <option>HTML</option>
-                <option>CSS</option>
-                <option>JavaScript</option>
+              <select class="setting language" aria-label="Code language">
+                <option value="html">HTML</option>
+                <option value="css">CSS</option>
+                <option value="javascript">JavaScript</option>
               </select>
             </label>
             <label class="setting-wrap">
@@ -445,16 +479,132 @@
     </main>
     <script>
       const editor = document.querySelector(".editor");
+      const codeInput = document.querySelector(".code-input");
+      const codeHighlight = document.querySelector(".code-highlight");
+      const languagePicker = document.querySelector(".language");
       const themePicker = document.querySelector(".theme");
       const shareButton = document.querySelector(".share-button");
       const shareStatus = document.querySelector(".share-status");
+
+      const starterCode = [
+        "<html>",
+        "  <head>",
+        "    <title>HTML Sample</title>",
+        '    <meta http-equiv="X-UA-Compatible" content="IE=edge">',
+        '    <style type="text/css">',
+        "      h1 {",
+        "        color: #CCA3A3;",
+        "      }",
+        "    <" + "/style>",
+        '    <script type="text/javascript">',
+        '      alert("I am a sample..., visit devChallenges.io for more projects");',
+        "    <" + "/script>",
+        "  <" + "/head>",
+        "  <body>",
+        "    <h1>Heading No.1</h1>",
+        '    <input disabled type="button" value="Click me" />',
+        "  <" + "/body>",
+        "<" + "/html>",
+      ].join("\n");
+
+      const sharedSettings = new URLSearchParams(window.location.hash.slice(1));
+      const sharedCode = sharedSettings.get("code");
+      const sharedLanguage = sharedSettings.get("language");
+      codeInput.value = sharedCode === null ? starterCode : sharedCode;
+      if (["html", "css", "javascript"].includes(sharedLanguage)) {
+        languagePicker.value = sharedLanguage;
+      }
+
+      function escapeHtml(text) {
+        return text
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function highlightLine(line, language) {
+        const tokens =
+          /<!--.*?-->|\/\*.*?\*\/|\/\/.*$|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|<\/?[A-Za-z][^>]*>|#[\da-fA-F]{3,8}\b|\b[\w-]+(?=\s*:)|\b(?:const|let|var|function|return|if|else|for|while|class|new|true|false|null|undefined|import|from|export|default|async|await)\b/g;
+        let output = "";
+        let cursor = 0;
+        let match;
+
+        while ((match = tokens.exec(line)) !== null) {
+          const token = match[0];
+          let className = "";
+
+          if (token.startsWith("<!--") || token.startsWith("/*") || token.startsWith("//")) {
+            className = "comment";
+          } else if (/^["'`]/.test(token)) {
+            className = "string";
+          } else if (token.startsWith("<")) {
+            className = "tag";
+          } else if (token.startsWith("#")) {
+            className = "value";
+          } else if (
+            language === "css" &&
+            /^[\w-]+$/.test(token) &&
+            /^\s*:/.test(line.slice(tokens.lastIndex))
+          ) {
+            className = "property";
+          } else if (
+            language === "javascript" &&
+            /^(?:const|let|var|function|return|if|else|for|while|class|new|true|false|null|undefined|import|from|export|default|async|await)$/.test(token)
+          ) {
+            className = "keyword";
+          }
+
+          output += escapeHtml(line.slice(cursor, match.index));
+          output += className
+            ? `<span class="${className}">${escapeHtml(token)}</span>`
+            : escapeHtml(token);
+          cursor = tokens.lastIndex;
+        }
+
+        return output + escapeHtml(line.slice(cursor));
+      }
+
+      function renderCode() {
+        const language = languagePicker.value;
+        codeHighlight.innerHTML = codeInput.value
+          .split("\n")
+          .map((line, index) => {
+            const hasFold = /^<(?:html|head|body|style|script)\b/i.test(line.trim());
+            return `<span class="code-line"><span class="line-number">${index + 1}</span><span class="fold">${hasFold ? "⌄" : ""}</span><span class="source">${highlightLine(line, language)}</span></span>`;
+          })
+          .join("");
+      }
+
+      function syncCodeScroll() {
+        codeHighlight.style.transform = `translate(${-codeInput.scrollLeft}px, ${-codeInput.scrollTop}px)`;
+      }
+
+      codeInput.addEventListener("input", renderCode);
+      codeInput.addEventListener("scroll", syncCodeScroll);
+      codeInput.addEventListener("keydown", (event) => {
+        if (event.key === "Tab" && !event.shiftKey) {
+          event.preventDefault();
+          codeInput.setRangeText("  ", codeInput.selectionStart, codeInput.selectionEnd, "end");
+          renderCode();
+        }
+      });
+
+      languagePicker.addEventListener("change", renderCode);
+      renderCode();
 
       themePicker.addEventListener("change", () => {
         editor.classList.toggle("dark", themePicker.value === "dark");
       });
 
       shareButton.addEventListener("click", async () => {
-        const shareData = { title: document.title, url: window.location.href };
+        const shareUrl = new URL(window.location.href);
+        shareUrl.hash = new URLSearchParams({
+          code: codeInput.value,
+          language: languagePicker.value,
+        }).toString();
+        const shareData = { title: document.title, url: shareUrl.toString() };
         try {
           if (navigator.share) {
             await navigator.share(shareData);
